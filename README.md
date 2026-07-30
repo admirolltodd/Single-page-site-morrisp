@@ -1,202 +1,192 @@
-# Archonaut — single-file marketing site
+# Archornaut — Corsair Edition
 
-One file, `index.html`. No build step, no dependencies, no framework. Upload it
-anywhere that serves static files and it works.
+One file, `index.html` (176 KB, photos included). No build step, no dependencies,
+no framework. Upload it anywhere that serves static files and it works.
 
-The whole site is one page with nine sections, built around the pitch you
-described: one custom system instead of a stack of subscriptions, built once,
-deployed on the client's own infrastructure, handed over, done.
-
----
-
-## Before you launch — the placeholder checklist
-
-Everything you need to edit is in the `CONFIG` block at the top of the `<script>`
-tag near the bottom of the file. Search the file for `TODO:` to find them all.
-
-| # | What | Where | Currently |
-|---|------|-------|-----------|
-| 1 | **Contact email** | `CONFIG.CONTACT_EMAIL` | `hello@archonaut.io` — a placeholder, not a real inbox |
-| 2 | **Domain** | `CONFIG.SITE_URL`, plus `<link rel="canonical">`, `og:url`, and the three `https://archonaut.io/` values in the JSON-LD block | `https://archonaut.io` |
-| 3 | **Your name** | `CONFIG.FOUNDER_NAME` | `[FOUNDER NAME]` — renders literally on the page until you change it |
-| 4 | **Registered entity** | `CONFIG.LEGAL_ENTITY` | `Morris P. & Co.` — confirm once the entity is registered |
-| 5 | **Form endpoint** | `CONFIG.FORM_ENDPOINT` | empty — see "The contact form" below |
-| 6 | **Case studies** | `CASE_STUDIES` array | empty — see "The Archive section" below |
-| 7 | **Social share image** | `og:image` meta tag | points at `/og.png`, which does not exist yet. Make a 1200×630 image |
-| 8 | **Both founder bios** | `#crew` section | written as placeholders from what you told me — read them and make them true |
-
-Item 3 is the one that will embarrass you if you forget it: the page will
-literally display `[FOUNDER NAME]` in 40px type.
-
-### A note on the bios
-
-I wrote the two crew bios by splitting the work the way a two-person studio
-usually splits it — one person leading discovery and architecture, the other
-leading build and handover. **I made that split up.** You and Chello should read
-those two paragraphs and swap them around or rewrite them so they describe what
-you each actually do. The HTML has comments marking both.
+This is the merged version: Chello May's language system and pricing tiers, the
+calculator and ownership argument from the first draft, and every piece of motion
+kept intact.
 
 ---
 
-## The contact form
+## Still to fill in — only two things
 
-The form validates properly (required fields, real email check, a honeypot field
-that silently swallows bots) and then does one of two things:
+| # | What | Where |
+|---|------|-------|
+| 1 | **Your name** | `CONFIG.FOUNDER_NAME` — currently renders `[FOUNDER NAME]` in 40px type on the page |
+| 2 | **Confirm the inbox** | `CONFIG.CONTACT_EMAIL` — set to `hello@archornaut.com`; make sure it exists |
 
-- **`CONFIG.FORM_ENDPOINT` empty (default):** it opens the visitor's email client
-  with the whole brief pre-formatted in the body. Works with zero backend, but
-  it depends on the visitor having a mail client configured, and you get no
-  record of briefs that don't get sent.
-- **`CONFIG.FORM_ENDPOINT` set to a URL:** it POSTs the brief as JSON and shows a
-  success message inline. This is what you want in production. Any form service
-  that accepts a JSON POST works — set the URL and nothing else needs changing.
+Both are in the `CONFIG` block at the top of the `<script>` near the bottom of
+the file. Optional third: `CONFIG.FORM_ENDPOINT`, see below.
 
-Set the endpoint before you spend money driving traffic here. The mailto
-fallback is a safety net, not a lead-capture strategy.
-
----
-
-## The Archive section
-
-Your build checklist calls for at least seven case studies at launch. The
-section is built and styled, and it is **hidden by default** because the
-`CASE_STUDIES` array is empty.
-
-Fill the array and the section appears, populated and numbered:
-
-```js
-var CASE_STUDIES = [
-  {
-    client:   'Reyes Mechanical',
-    sector:   'Field service',
-    problem:  'Six tools, none of them talking to each other.',
-    approach: 'One dispatch and invoicing system, migrated from their old CRM.',
-    result:   'Killed $1,400/mo in subscriptions.'
-  }
-];
-```
-
-I deliberately did not write filler case studies for you. Invented client work
-on a real site is the kind of thing that ends an engagement badly if a
-prospect checks — and it would also be the only dishonest thing on an otherwise
-very honest page. Leave it hidden until the first build ships.
-
-For the same reason there is no testimonials section and no "trusted by" logo
-row. Add them when they're real.
+Settled this round: the name is **Archornaut** (with the R, matching
+`archornaut.com` / `archornaut.dev`), the floor is **$5,000**, and the page leads
+with **process** pain rather than subscription pain.
 
 ---
 
 ## What's on the page
 
-| Section | What it does |
+| Section | Origin |
 |---|---|
-| Hero | Headline with a decode animation on "renting", live-typing terminal panel, interactive dot-field background |
-| Ticker | Scrolling list of the industries the model fits |
-| 01 The stack tax | Twelve scattered vendor chips collapse into one Archonaut block when scrolled into view. Replayable |
-| 02 The ledger | Interactive calculator: seats × tools × cost vs. a one-time build, with breakeven and five-year totals |
-| 03 What we build | Eight capability cards with 3D tilt on hover |
-| 04 How we work | Four-phase timeline with a line that draws itself as you scroll |
-| 05 Terms of engagement | The $2,000 floor, ownership, fixed pricing, paid-support-only, security, NDA |
-| 06 Archive | Case studies — hidden until you fill the array |
-| 07 The crew | Two founders |
-| 08 FAQ | Eight questions, accordion, also emitted as FAQ structured data for search |
-| 09 Hail us | Contact form and details |
+| Boot sequence → hero — `cee@archornaut:~$`, "We board the problem… clean code in our wake" | Her words, kept motion |
+| 01 **The wreck** — spreadsheets/email chains/paper forms collapse into one system | Reframed to process pain |
+| 02 **The ledger** — interactive cost calculator | First draft, now dual-axis |
+| 03 **The hold** — eight capability cards, 3D tilt | First draft |
+| 04 **The watches** — Chart the waters / Take the deck / Hand off the haul | Hers, near-verbatim |
+| 05 **Articles of agreement** — three tiers + four terms | Hers, plus ownership terms |
+| 06 **The crew** — both founders with portraits | New |
+| 07 **Questions** — seven, including "Why won't you get on a call?" | First draft, updated |
+| 08 **Signal us** — "No calls. No pitch deck." + working form | Her headline, my form |
 
-### The calculator is the sales tool
+**The Log** (recent crossings) is built and **hidden**, because you confirmed
+those three entries weren't real work. Fill `CASE_STUDIES` in the script and the
+section appears, numbered and styled:
 
-It's the section I'd point people at. It takes their own numbers and shows them
-the five-year figure, which is the number nobody ever adds up. Defaults are 12
-people × 7 tools × $18/seat = $1,512/mo, which is $90,720 over five years.
+```js
+var CASE_STUDIES = [
+  { client:'Reyes Mechanical', sector:'Field service',
+    problem:'…', approach:'…', result:'…' }
+];
+```
 
-The disclaimer under it is deliberate and I'd leave it in — it says the output is
-an estimate from their inputs and not a quote. It makes the number *more*
-persuasive, because it's obviously not a sales trick, and it keeps you clear of
-implying a fixed price before scoping.
+Leave it empty until a crossing actually ships. It's the only thing on the page
+that could cost you a deal if a prospect asks a follow-up question.
 
----
+### The calculator now counts both costs
 
-## Deliberate choices you might want to revisit
+It was subscription-only; it now measures the process pain too, which is what the
+page leads with. Six dials → subscription rent, lost hours, total annual bleed,
+breakeven, five-year figure.
 
-- **No subscription-tool brand names.** The chips say "CRM", "Invoicing" and so
-  on rather than naming real vendors. Naming them would be punchier but invites
-  trademark complaints on a page whose whole pitch is replacing them.
-- **Support framed as a separate paid agreement, stated on the homepage.** You
-  said you don't want to provide service after the fact unless paid. I've put
-  that in Terms and in the FAQ rather than burying it, because finding out late
-  is what makes clients angry. The FAQ does commit you to fixing defects against
-  spec under warranty — that's normal and you'd be asked for it anyway, but it's
-  a commitment, so read it.
-- **"Two people. That's the feature."** The crew section leans into being small
-  rather than hiding it, and the FAQ answers "what if you disappear" head-on.
-  A prospect will think it; better to answer first.
-- **Claims kept to your model, not a track record.** No client counts, no years
-  in business, no "trusted by". Every number on the page is either a fact about
-  your offer ($2,000 floor, 100% handover) or computed live from visitor input.
+Defaults: 12 people, 7 tools at $18/seat, 14 hours a week lost at $38/hr →
+**$18,144 rent + $27,664 hours = $45,808 a year**, and an $18,000 build pays for
+itself in **5 months**. The lost-hours half does most of the persuading, which is
+why it's there.
+
+The disclaimer under it is deliberate — it says the output is an estimate from
+their own inputs, not a quote. Keep it. It makes the number more credible, and it
+keeps you clear of implying a price before scoping.
 
 ---
 
-## Accessibility and SEO
+## Theme: light middle, dark bookends
 
-Both were on your build checklist, so:
+Dark hero → light body (wreck, ledger, hold, watches) → **dark Articles** →
+light crew and questions → dark signal + footer.
 
-- Semantic landmarks, skip link, one `<h1>`, ordered heading hierarchy
-- Keyboard operable throughout; visible focus rings; `aria-expanded` on the
-  accordion and menu; `aria-current` on nav; live regions on the form status
-- `prefers-reduced-motion` fully honoured — boot sequence skipped, canvas off,
-  scramble off, cursor glow off, all reveals shown immediately
-- Title, meta description, canonical, Open Graph and Twitter cards
-- JSON-LD for `ProfessionalService`, `Service` (with the $2,000 minimum) and
-  `FAQPage`
-- No layout shift from images; no external JavaScript
+The reasoning: your buyer is a contractor or a clinic manager, and an all-dark
+terminal-styled site reads "for developers." The calm middle borrows her
+treatment; the dark bands are where the logo lives and where the money
+conversation happens.
 
-**Still to do from your checklist:** `robots.txt` and `sitemap.xml` (trivial, but
-they need the real domain first), Search Console and Bing verification, and a
-privacy policy and terms page. The footer has no legal links yet because those
-pages don't exist — add them when they do.
+It's implemented as **token overrides**, not a rewrite. `:root` holds the dark
+values; `.band-light` re-declares the same variable names with warm off-white and
+a rust accent (rust rather than the brand orange, because `#f4761b` on white fails
+text contrast). Every component reads the variables, so nothing knows which band
+it's in.
 
----
-
-## Fonts
-
-The page loads Jost, Archivo and JetBrains Mono from Google Fonts. Jost was
-chosen because it closely matches the geometry of the wordmark in your logo
-concepts, and JetBrains Mono because the terminal styling runs throughout.
-
-There's a full fallback stack, so the page is perfectly readable if the fonts
-don't load. If you'd rather have zero external requests — reasonable for a studio
-selling self-hosted software, and it removes a third-party dependency from a page
-that otherwise has none — download the three families, base64 them into
-`@font-face` rules, and delete the two `<link>` tags.
+**To go back to all-dark:** delete the `.band-light` rule block in section 00 of
+the CSS. That's the whole change.
 
 ---
 
-## Deploying
+## The photos
 
-It's one static file. Any of these work:
+All three are embedded as base64 WebP — the file stays self-contained, and there
+are no extra network requests. Total added: 57 KB.
 
-- **Netlify / Vercel / Cloudflare Pages:** drag the folder in, point your domain
-  at it, done. All three give you HTTPS automatically.
-- **GitHub Pages:** push to a repo, enable Pages, set a custom domain.
-- **Any host with a web root:** upload `index.html`.
+- **Both portraits** — cropped square, circular mask, matching ring. Your
+  headshot is cropped to exclude the college logo, since it implied an
+  affiliation that isn't yours. Slight desaturation unifies a studio-white shot
+  with a warm ambient one; hover restores full colour.
+- **The presenting shot** — used small (238 px, its native size) in the crew
+  section. **It's only 238×468 in the original**, so it would visibly pixelate if
+  used any larger. If you have the full-resolution version, send it and I'll
+  give it a proper wide band.
 
-After it's live: set the DNS records, confirm HTTPS, submit the sitemap, and add
-security headers (`Content-Security-Policy`, `X-Content-Type-Options`,
-`Referrer-Policy`) — your host's config or a `_headers` file handles those.
+To swap any photo: replace the `data:image/webp;base64,…` string in the matching
+`<img>`. Any tool that outputs a data URI works.
 
 ---
 
-## Editing it later
+## The contact form
 
-The CSS is in one `<style>` block, organised into numbered sections (`00 TOKENS`
-through `17 REDUCED MOTION`). All colour, type and spacing values are CSS custom
-properties in `:root` at the top — change `--ember` and the entire site
-re-themes.
+Validates inline (required fields, real email check, honeypot that silently eats
+bots), then either:
 
-Two things worth knowing if you edit the layout:
+- **`FORM_ENDPOINT` empty (default):** opens the visitor's mail client with the
+  signal pre-formatted. No backend needed, but you get no record of briefs that
+  don't get sent.
+- **`FORM_ENDPOINT` set to a URL:** POSTs JSON and confirms inline. This is what
+  you want in production — any form service accepting a JSON POST works.
 
-- Headings are sized in **container query units** (`cqw`), not `vw`, so they
-  scale to the column they sit in rather than the window. If you change a grid
-  column's width, the heading inside it resizes to match automatically.
-- The vendor chips in section 01 are positioned in `cqw`/`cqh` against the stage,
-  with an `--sx`/`--sy` scale factor that tightens the spread on phones. If you
-  add a chip, give it `--x`, `--y`, `--r` and `--i` (the stagger index).
+Set it before you spend money on traffic. The mailto path is a safety net, not
+lead capture.
+
+---
+
+## Sending this to people
+
+**Host it.** Drag the folder onto Netlify Drop (netlify.com/drop) — no account,
+live HTTPS URL in about thirty seconds — then point `archornaut.com` at it.
+
+If you email the file instead, tell recipients to **download and open it in a
+browser**. Preview panes (Gmail, Drive, Slack, Teams) strip `<script>`, so they'd
+see the static fallback: the full page, correct numbers, no animation, plus an
+orange bar explaining why. That's by design now — it used to render as a black
+screen with just the logo.
+
+---
+
+## Verified this build
+
+Chromium, 390 / 600 / 768 / 900 / 1000 / 1100 / 1280 / 1440 / 1920 px:
+
+- No horizontal or heading overflow at any width; no console errors
+- Calculator correct at defaults and after changing dials
+- Boot sequence runs and self-dismisses (3 lines by 420 ms, 5 by 900 ms, gone by 4 s)
+- Headline decode resolves `+%1\#` → `wake.`
+- Terminal types 171 characters; wreck chips scatter then collapse
+- Card tilt, process-line fill (0% → 55% → 100%), counters, accordion, honeypot
+- Both spellings checked: 8 uses of "Archornaut", zero stale "Archonaut", no stale `$2,000`
+- All three photos decode at full size when scrolled into view
+
+---
+
+## Accessibility, SEO, and what's left
+
+Present: semantic landmarks, skip link, one `<h1>`, keyboard operable, visible
+focus rings, `aria-expanded`/`aria-current`, live region on form status, full
+`prefers-reduced-motion` support, alt text on all photos, explicit image
+dimensions (no layout shift), lazy loading, canonical, Open Graph, Twitter cards,
+and JSON-LD for `ProfessionalService`, `Service` ($5,000 minimum) and `FAQPage`.
+
+**Outstanding from your build checklist:**
+
+1. `robots.txt` and `sitemap.xml` — trivial, needs the live domain
+2. Google Search Console + Bing verification
+3. Privacy policy and terms pages — the footer has no legal links because those
+   pages don't exist yet
+4. A real 1200×630 `og.png` for social sharing (the meta tag points at one)
+5. Security headers (`Content-Security-Policy`, `X-Content-Type-Options`,
+   `Referrer-Policy`) — a `_headers` file or your host's config
+6. The Canva files still say "Archonaut" — worth fixing before anything is printed
+
+---
+
+## Editing later
+
+CSS is one `<style>` block in numbered sections (`00 TOKENS` → `18 REDUCED
+MOTION`). All colour, type and spacing values are custom properties in `:root`.
+
+Three things worth knowing:
+
+- Headings are sized in **container query units** (`cqw`), not `vw`, so they scale
+  to their column rather than the window. Change a grid track and the heading
+  resizes with it.
+- The wreck chips are positioned in `cqw`/`cqh` against the stage, with an
+  `--sx`/`--sy` scale that tightens the spread on phones. New chip needs `--x`,
+  `--y`, `--r` and `--i` (stagger index).
+- Every animated start state is scoped to `html.js`, set by a one-line script in
+  `<head>`. That's what makes the no-JavaScript fallback work — don't remove it.
