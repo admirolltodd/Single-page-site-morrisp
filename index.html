@@ -1,9 +1,20 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#050506">
+
+<!-- PROGRESSIVE ENHANCEMENT GATE — do not remove.
+     Every animated state (the boot overlay, scroll reveals, the headline slide,
+     collapsed FAQ answers) is scoped to `html.js` in the CSS below. This one
+     line is what opts the page into them, and it runs before first paint.
+
+     If this script never executes — a browser with JS off, or an email/Drive/
+     Slack preview pane that strips <script> tags — the class is never added and
+     the page renders as plain, complete, readable content instead of a blank
+     screen. Animation is the enhancement; the content is never conditional. -->
+<script>document.documentElement.className += ' js';</script>
 
 <!--
 ================================================================================
@@ -157,14 +168,17 @@ p{margin:0}
 /* ============================================================================
    02 — BOOT SEQUENCE
    ========================================================================== */
+/* Hidden unless the enhancement gate ran — otherwise this overlay would sit
+   over the whole page forever with nothing able to dismiss it. */
 #boot{
   position:fixed;inset:0;z-index:200;background:var(--void);
-  display:grid;place-items:center;
+  display:none;place-items:center;
   font-family:var(--mono);font-size:clamp(11px,2.6vw,13px);
   transition:opacity .5s ease,visibility .5s;
 }
-#boot[hidden]{display:none}
+.js #boot{display:grid}
 #boot.done{opacity:0;visibility:hidden;pointer-events:none}
+#boot[hidden]{display:none}
 .boot-inner{width:min(560px,86vw)}
 .boot-mark{width:64px;margin:0 auto 30px;opacity:0;animation:bootMark .8s var(--ease) .1s forwards}
 @keyframes bootMark{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
@@ -309,10 +323,13 @@ section{position:relative;padding-block:clamp(72px,9vw,132px)}
 .shead .lede{color:var(--ash);font-size:clamp(1rem,1.25vw,1.12rem);max-width:56ch}
 .shead .lede strong{color:var(--bone);font-weight:500}
 
-/* Reveal engine */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--d,0) * 1ms)}
+/* Reveal engine — the hidden start state is gated on `.js`, so without
+   scripting these elements are simply visible rather than stuck at opacity 0. */
+.rv{transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--d,0) * 1ms)}
+.js .rv{opacity:0;transform:translateY(26px)}
 .rv.in{opacity:1;transform:none}
-.rv-clip{clip-path:inset(0 100% 0 0);transition:clip-path 1.05s var(--ease);transition-delay:calc(var(--d,0) * 1ms)}
+.rv-clip{transition:clip-path 1.05s var(--ease);transition-delay:calc(var(--d,0) * 1ms)}
+.js .rv-clip{clip-path:inset(0 100% 0 0)}
 .rv-clip.in{clip-path:inset(0 0 0 0)}
 
 /* Buttons */
@@ -377,7 +394,8 @@ section{position:relative;padding-block:clamp(72px,9vw,132px)}
   font-weight:200;line-height:.87;letter-spacing:-.045em;text-transform:uppercase;
 }
 .hero h1 .ln{display:block;overflow:hidden}
-.hero h1 .ln>i{display:block;font-style:normal;transform:translateY(105%);transition:transform 1.15s var(--ease);transition-delay:calc(var(--d) * 1ms)}
+.hero h1 .ln>i{display:block;font-style:normal;transition:transform 1.15s var(--ease);transition-delay:calc(var(--d) * 1ms)}
+.js .hero h1 .ln>i{transform:translateY(105%)}
 .ready .hero h1 .ln>i{transform:none}
 .hero h1 .hot{
   color:var(--ember);font-weight:400;
@@ -717,7 +735,8 @@ input[type=range]::-moz-range-thumb{
 .qa .qi::after{left:7px;top:0;width:1px;height:15px}
 .qa[data-open="true"] .qi::after{transform:scaleY(0)}
 .qa[data-open="true"] .qi{color:var(--ember)}
-.qa .ans{overflow:hidden;height:0;transition:height .55s var(--ease)}
+.qa .ans{overflow:hidden;transition:height .55s var(--ease)}
+.js .qa .ans{height:0}
 .qa .ans>div{padding:0 0 clamp(22px,3vw,30px) 0;color:var(--ash);max-width:78ch;font-size:.98rem}
 @media (min-width:820px){.qa .ans>div{padding-left:calc(11px + clamp(14px,2.5vw,26px) + 2ch)}}
 .qa .ans p+p{margin-top:12px}
@@ -807,7 +826,40 @@ footer{border-top:1px solid var(--seam);padding-block:clamp(44px,6vw,72px) 34px;
 .skip:focus{left:var(--pad);top:12px}
 
 /* ============================================================================
-   17 — REDUCED MOTION
+   17 — NO-SCRIPT FALLBACK
+   Everything here targets the case where the enhancement gate never ran, so
+   the page still reads as a finished document: JS-populated decoration is
+   hidden, and anything mid-animation is shown in its resolved end state.
+   ========================================================================== */
+.nojs-note{display:none}
+html:not(.js) .nojs-note{
+  display:block;position:fixed;left:0;right:0;bottom:0;z-index:150;
+  padding:12px var(--pad);background:var(--ember);color:#0a0a0a;
+  font-family:var(--mono);font-size:11px;line-height:1.6;letter-spacing:.03em;
+  text-align:center
+}
+html:not(.js) .nojs-note b{font-weight:700}
+
+/* Decoration that only exists once scripted — empty or inert without it. */
+html:not(.js) .term,
+html:not(.js) .ticker,
+html:not(.js) .glow,
+html:not(.js) .progress,
+html:not(.js) .readout,
+html:not(.js) .scroll-cue,
+html:not(.js) .burger,
+html:not(.js) .stage-ctl,
+html:not(.js) #field{display:none}
+
+/* The stack-collapse stage resolves straight to its end state: one system. */
+html:not(.js) .chip{opacity:0}
+html:not(.js) .core{opacity:1;transform:translate(-50%,-50%) scale(1)}
+
+/* The rail stays — it is ordinary anchor navigation and works unscripted. */
+html:not(.js) .rail a span{opacity:1;transform:none}
+
+/* ============================================================================
+   18 — REDUCED MOTION
    ========================================================================== */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -826,9 +878,17 @@ footer{border-top:1px solid var(--seam);padding-block:clamp(44px,6vw,72px) 34px;
 </head>
 
 <body>
-<script>document.documentElement.classList.remove('no-js');</script>
-
 <a class="skip" href="#main">Skip to content</a>
+
+<!-- Shown only when the enhancement gate above did not run. Covers both
+     "JS disabled" and "scripts stripped by a preview pane" — a <noscript>
+     block would miss the second case entirely, since scripting is still
+     enabled in the browser doing the sanitised preview. -->
+<div class="nojs-note">
+  <b>Simplified view.</b> You're seeing this page without its interactive
+  features. Download the file and open it in a web browser — or visit the
+  hosted site — for the full version.
+</div>
 
 <!-- Shared logo geometry -->
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -956,10 +1016,12 @@ footer{border-top:1px solid var(--seam);padding-block:clamp(44px,6vw,72px) 34px;
     </div>
 
     <div class="stats rv" style="--d:860">
-      <div><b data-count="2000" data-prefix="$" data-sep>0</b><span>Engagement floor</span></div>
+      <!-- Final values live in the markup so they read correctly unscripted;
+           the counter script zeroes them itself before animating. -->
+      <div><b data-count="2000" data-prefix="$" data-sep>$2,000</b><span>Engagement floor</span></div>
       <div><b data-count="0">0</b><span>Recurring license fees</span></div>
-      <div><b data-count="1">0</b><span>System to log into</span></div>
-      <div><b data-count="100" data-suffix="%">0</b><span>Source code handover</span></div>
+      <div><b data-count="1">1</b><span>System to log into</span></div>
+      <div><b data-count="100" data-suffix="%">100%</b><span>Source code handover</span></div>
     </div>
   </div>
 
@@ -1071,19 +1133,21 @@ footer{border-top:1px solid var(--seam);padding-block:clamp(44px,6vw,72px) 34px;
       <div class="ledger-out">
         <div>
           <p class="lbl-mono">Subscriptions, five-year total</p>
-          <p class="big-num hot" id="outFive">$0</p>
+          <!-- Pre-filled with the slider defaults (12 x 7 x $18) so the panel
+               still shows real arithmetic when the sliders can't run. -->
+          <p class="big-num hot" id="outFive">$90,720</p>
         </div>
 
         <div class="out-row">
-          <div><b id="outMonth">$0</b><span>Per month</span></div>
-          <div><b id="outYear">$0</b><span>Per year</span></div>
-          <div><b class="phos" id="outBreak">—</b><span>Build pays for itself</span></div>
-          <div><b class="phos" id="outKeep">$0</b><span>Kept over five years</span></div>
+          <div><b id="outMonth">$1,512</b><span>Per month</span></div>
+          <div><b id="outYear">$18,144</b><span>Per year</span></div>
+          <div><b class="phos" id="outBreak">12 mo</b><span>Build pays for itself</span></div>
+          <div><b class="phos" id="outKeep">$72,720</b><span>Kept over five years</span></div>
         </div>
 
         <div>
           <p class="lbl-mono" style="margin-bottom:10px">Five-year spend, side by side</p>
-          <div class="bar"><i class="sub" id="barSub" style="width:70%"></i><i class="own" id="barOwn" style="width:30%"></i></div>
+          <div class="bar"><i class="sub" id="barSub" style="width:83.4%"></i><i class="own" id="barOwn" style="width:16.6%"></i></div>
           <div class="legend" style="margin-top:12px">
             <span><i style="background:var(--ember)"></i>Renting</span>
             <span><i style="background:var(--phos)"></i>Owning</span>
@@ -1565,7 +1629,7 @@ footer{border-top:1px solid var(--seam);padding-block:clamp(44px,6vw,72px) 34px;
         <div>
           <button class="contactline" type="button" id="copyMail">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
-            <span id="mailText">loading…</span>
+            <span id="mailText">hello@archonaut.io</span>
             <span class="cp" id="copyState">Copy</span>
           </button>
           <div class="contactline" style="cursor:default">
@@ -1674,7 +1738,7 @@ footer{border-top:1px solid var(--seam);padding-block:clamp(44px,6vw,72px) 34px;
       <div class="foot-col">
         <h4>Contact</h4>
         <a href="#hail">Send a brief</a>
-        <a id="footMail" href="#">Email us</a>
+        <a id="footMail" href="mailto:hello@archonaut.io">hello@archonaut.io</a>
         <a href="#faq">Questions</a>
         <span style="color:var(--ash-dim);font-size:.85rem;padding-top:12px">Mutual NDA available on request</span>
       </div>
@@ -1929,26 +1993,35 @@ footMail.textContent = CONFIG.CONTACT_EMAIL;
 /* ---------------------------------------------------------------- counters */
 (function(){
   var els = $$('[data-count]');
-  function run(el){
-    var target = parseFloat(el.getAttribute('data-count'));
+
+  function fmt(el, n){
     var pre = el.getAttribute('data-prefix') || '';
     var suf = el.getAttribute('data-suffix') || '';
-    var sep = el.hasAttribute('data-sep');
-    var fmt = function(n){
-      var s = sep ? Math.round(n).toLocaleString('en-US') : String(Math.round(n));
-      return pre + s + suf;
-    };
-    if (reduce || target === 0){ el.textContent = fmt(target); return; }
+    var s = el.hasAttribute('data-sep')
+      ? Math.round(n).toLocaleString('en-US')
+      : String(Math.round(n));
+    return pre + s + suf;
+  }
+
+  function run(el){
+    var target = parseFloat(el.getAttribute('data-count'));
+    if (reduce || target === 0){ el.textContent = fmt(el, target); return; }
     var t0 = performance.now(), dur = 1500;
     (function step(now){
       var p = clamp((now - t0) / dur, 0, 1);
       var e = 1 - Math.pow(1 - p, 4);
-      el.textContent = fmt(target * e);
+      el.textContent = fmt(el, target * e);
       if (p < 1) requestAnimationFrame(step);
-      else el.textContent = fmt(target);
+      else el.textContent = fmt(el, target);
     })(t0);
   }
-  if (!('IntersectionObserver' in window)){ els.forEach(run); return; }
+
+  if (!('IntersectionObserver' in window) || reduce){ els.forEach(run); return; }
+
+  // The markup carries the final values so the page reads correctly without
+  // scripting — so zero them here, now that we know we're going to animate.
+  els.forEach(function(e){ e.textContent = fmt(e, 0); });
+
   var io = new IntersectionObserver(function(en){
     en.forEach(function(e){ if (e.isIntersecting){ run(e.target); io.unobserve(e.target); } });
   }, {threshold:.6});
