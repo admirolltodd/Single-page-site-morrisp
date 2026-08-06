@@ -1,4 +1,9 @@
-# Internal working documents — kept in the repo for the two of us,
-# but not published to the live site.
+# Internal working documents — kept in the repo so both founders have them,
+# but never published to the live site.
+
+# Brand guide source + its exports
 brand-guide.html
 brand-guide.pdf
+
+# Any exported style-guide variant (dark, light, hybrid…)
+*style-guide*.pdf
