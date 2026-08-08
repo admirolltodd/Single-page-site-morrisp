@@ -28,21 +28,21 @@
 ================================================================================
 -->
 
-<title>Archornaut — We Board the Problem, You Keep the Code</title>
-<meta name="description" content="Archornaut rebuilds the process you're holding together with spreadsheets, email threads and good intentions — as one custom system you own outright. Async, inbound-only, two founders. Crossings from $5,000.">
+<title>Archornaut — Custom Software, Websites &amp; Social Media</title>
+<meta name="description" content="Three things, done properly: custom operational software from $5,000, hand-built websites from $2,500, and social media run as an operation from $1,500 a month. Async, inbound-only, two founders — and you own what we build.">
 <meta name="author" content="Archornaut — a Morris P. &amp; Co. studio">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://archornaut.com/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Archornaut">
-<meta property="og:title" content="Archornaut — We Board the Problem, You Keep the Code">
-<meta property="og:description" content="One system instead of spreadsheets, email threads and half-built tools. Built async, deployed on your infrastructure, handed over with the source. Crossings from $5,000.">
+<meta property="og:title" content="Archornaut — Custom Software, Websites &amp; Social Media">
+<meta property="og:description" content="Custom software from $5,000, websites from $2,500, social media from $1,500 a month. Built async, deployed on your infrastructure, handed over with the source.">
 <meta property="og:url" content="https://archornaut.com/">
 <meta property="og:image" content="https://archornaut.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Archornaut — We Board the Problem, You Keep the Code">
-<meta name="twitter:description" content="Async, inbound-only build crew. One system you own outright. Crossings from $5,000.">
+<meta name="twitter:title" content="Archornaut — Custom Software, Websites &amp; Social Media">
+<meta name="twitter:description" content="Async, inbound-only build crew. Software, websites and social — and you own what we build.">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23050506'/%3E%3Cpath d='M11 41 L16 14 L30 33 Z M53 41 L48 14 L34 33 Z' fill='%23F4761B'/%3E%3Cpath d='M16 28 C16 45 22 54 32 54 C42 54 48 45 48 28 Z' fill='%23F4761B'/%3E%3Cpath d='M6 37 C8 19 19 9 32 9 C45 9 56 19 58 37 C52 29 44 32 32 32 C20 32 12 29 6 37 Z' fill='%23101014' stroke='%23F4761B' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M27 17 L31 21 L27 25 M33 25 L38 25' fill='none' stroke='%236EE787' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 
@@ -193,7 +193,7 @@ p{margin:0}
 .drawer{
   position:fixed;inset:var(--hud-h) 0 0;z-index:105;background:rgba(5,5,6,.97);color:#f2eee8;
   backdrop-filter:blur(20px);padding:clamp(24px,7vw,48px) var(--pad);
-  display:flex;flex-direction:column;gap:2px;
+  display:flex;flex-direction:column;gap:2px;overflow-y:auto;overscroll-behavior:contain;
   clip-path:inset(0 0 100% 0);transition:clip-path .6s var(--ease);
 }
 .drawer.open{clip-path:inset(0 0 0 0)}
@@ -687,8 +687,8 @@ html:not(.js) .rail a span{opacity:1;transform:none}
     <a href="#wreck">the wreck</a>
     <a href="#ledger">the ledger</a>
     <a href="#hold">the hold</a>
+    <a href="#fleet">the fleet</a>
     <a href="#watches">the watches</a>
-    <a href="#articles">articles</a>
     <a href="#crew">the crew</a>
   </nav>
   <a class="btn hud-cta" href="#signal" data-magnetic><span>Send a signal <svg class="arw" width="13" height="9" viewBox="0 0 13 9" fill="none" aria-hidden="true"><path d="M0 4.5h11M8 1l3.5 3.5L8 8" stroke="currentColor" stroke-width="1.3"/></svg></span></a>
@@ -701,11 +701,12 @@ html:not(.js) .rail a span{opacity:1;transform:none}
   <a href="#wreck"    style="--i:0"><i>01</i> the wreck</a>
   <a href="#ledger"   style="--i:1"><i>02</i> the ledger</a>
   <a href="#hold"     style="--i:2"><i>03</i> the hold</a>
-  <a href="#watches"  style="--i:3"><i>04</i> the watches</a>
-  <a href="#articles" style="--i:4"><i>05</i> articles</a>
-  <a href="#crew"     style="--i:5"><i>06</i> the crew</a>
-  <a href="#faq"      style="--i:6"><i>07</i> questions</a>
-  <a href="#signal"   style="--i:7"><i>08</i> signal us</a>
+  <a href="#fleet"    style="--i:3"><i>04</i> the fleet</a>
+  <a href="#watches"  style="--i:4"><i>05</i> the watches</a>
+  <a href="#articles" style="--i:5"><i>06</i> articles</a>
+  <a href="#crew"     style="--i:6"><i>07</i> the crew</a>
+  <a href="#faq"      style="--i:7"><i>08</i> questions</a>
+  <a href="#signal"   style="--i:8"><i>09</i> signal us</a>
 </div>
 
 <nav class="rail" id="rail" aria-label="Section navigation">
@@ -713,6 +714,7 @@ html:not(.js) .rail a span{opacity:1;transform:none}
   <a href="#wreck"><span>The wreck</span><i></i></a>
   <a href="#ledger"><span>The ledger</span><i></i></a>
   <a href="#hold"><span>The hold</span><i></i></a>
+  <a href="#fleet"><span>The fleet</span><i></i></a>
   <a href="#watches"><span>The watches</span><i></i></a>
   <a href="#articles"><span>Articles</span><i></i></a>
   <a href="#crew"><span>The crew</span><i></i></a>
@@ -749,7 +751,7 @@ html:not(.js) .rail a span{opacity:1;transform:none}
         </h1>
 
         <div class="hero-term rv" style="--d:560" aria-hidden="true">
-          <span class="lead">&gt; a small, async, inbound-only deploy crew.<span class="caret"></span></span>
+          <span class="lead">&gt; custom software &middot; websites &middot; social — one small, async crew.<span class="caret"></span></span>
         </div>
 
         <p class="hero-sub rv" style="--d:620">
@@ -761,7 +763,7 @@ html:not(.js) .rail a span{opacity:1;transform:none}
 
         <div class="hero-actions rv" style="--d:700">
           <a class="btn" href="#signal" data-magnetic><span>Send a signal <svg class="arw" width="13" height="9" viewBox="0 0 13 9" fill="none" aria-hidden="true"><path d="M0 4.5h11M8 1l3.5 3.5L8 8" stroke="currentColor" stroke-width="1.3"/></svg></span></a>
-          <a class="btn btn--ghost" href="#ledger" data-magnetic><span>Count the cost</span></a>
+          <a class="btn btn--ghost" href="#fleet" data-magnetic><span>See the three</span></a>
         </div>
       </div>
 
@@ -1002,19 +1004,119 @@ html:not(.js) .rail a span{opacity:1;transform:none}
   </div>
 </section>
 
-<!-- ══════════════════════ 04 THE WATCHES ══════════════════════ -->
+<!-- ══════════════════════ 04 THE FLEET ══════════════════════
+     The three service lines, all on this page. Each is a `.step`, the same
+     component the watches below use — so a service reads as one entry in a
+     list rather than a card competing with the other two.
+     To add a fourth service: add a `.step` here, a `#svc-…` id, a footer
+     link, and a matching Service node in the JSON-LD at the bottom. -->
+<section id="fleet" class="band-light" aria-labelledby="h-fleet">
+  <div class="wrap">
+    <div class="rule" style="margin-bottom:clamp(56px,8vw,110px)"></div>
+    <div class="shead">
+      <div class="shead-title">
+        <p class="tag">04 — the fleet</p>
+        <h2 id="h-fleet" class="rv">Three ships.<br>Same <em>crew.</em></h2>
+      </div>
+      <p class="lede rv" style="--d:120">
+        Three things we take on, and nothing else. The operational build above is most of the work;
+        the other two exist because they keep coming up in the same conversation — the site people
+        find you through, and the channels that send them.
+        <strong>Separate scopes, separate prices, no bundle.</strong>
+      </p>
+    </div>
+
+    <div class="proc">
+      <div class="proc-line" aria-hidden="true"></div>
+
+      <article class="step rv" id="svc-software">
+        <p class="snum">Ship 01</p>
+        <div class="stitle"><h3>Custom software<span class="du">From $5,000 · fixed scope</span></h3></div>
+        <div class="sbody">
+          <p>The main line of work, and the one described in the hold above. We replace the
+          spreadsheets, the double entry and the half-built tools with a single application shaped
+          around your operation — written in-house, deployed on infrastructure registered to you,
+          and handed over with the source code. No seats, no renewals, nothing licensed from us.</p>
+          <ul class="deliv">
+            <li>One system covering jobs, records, scheduling, quoting, stock and reporting</li>
+            <li>Your existing data migrated in, and bridges to the services you're keeping</li>
+            <li>Deployed to your own accounts, with every credential transferred</li>
+            <li>Full source code, documentation and a written runbook at handover</li>
+            <li>Fixed price agreed in writing before anything is built</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="step rv" id="svc-web">
+        <p class="snum">Ship 02</p>
+        <div class="stitle"><h3>Website creation<span class="du">From $2,500 · fixed scope</span></h3></div>
+        <div class="sbody">
+          <p>A site written by hand rather than assembled in a page builder — because a builder
+          rents you your own pages, and the plugin stack it needs is the thing that eventually
+          breaks. You get files you can host anywhere, a load time measured in hundreds of
+          milliseconds, and a contact form that puts an enquiry in your inbox instead of a dashboard
+          you never log into.</p>
+          <ul class="deliv">
+            <li>Structure, page plan and copy scaffolding before a pixel is designed</li>
+            <li>Hand-written HTML, CSS and JavaScript — no page builder, no plugin stack</li>
+            <li>Technical SEO, structured data and analytics wired in from the start</li>
+            <li>An editing setup for the pages you'll actually change, if you want one</li>
+            <li>Deployed to your domain and your hosting account, with the files handed over</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="step rv" id="svc-social">
+        <p class="snum">Ship 03</p>
+        <div class="stitle"><h3>Social media marketing<span class="du">From $1,500 / month · 30 days' notice</span></h3></div>
+        <div class="sbody">
+          <p>The one thing here that is genuinely monthly, and we'd rather say so plainly than
+          dress it up. Channels get run as an operation instead of a mood: one calendar, a written
+          playbook, and reporting that ties what went out to what came back. The accounts stay in
+          your name, the content is yours, and the playbook is written so you can take it in-house
+          and stop paying us.</p>
+          <ul class="deliv">
+            <li>A channel audit and a written playbook — positioning, voice, cadence, formats</li>
+            <li>A month of posts planned, produced and scheduled ahead, approved in one pass</li>
+            <li>Inbox and comment handling on the channels we run, within agreed hours</li>
+            <li>Monthly reporting against enquiries and reach — not follower vanity counts</li>
+            <li>Accounts, assets and playbook stay yours; month to month, cancel with 30 days</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <div class="two-col" style="margin-top:clamp(30px,4vw,52px)">
+      <div class="note rv">
+        <h3>They don't have to be bought together</h3>
+        <p>Most clients take exactly one of these. A build is scoped and priced on its own, a site
+        is scoped and priced on its own, and social is a separate monthly arrangement you can start
+        or stop without touching either. There is no package, and no discount for stacking them.</p>
+      </div>
+      <div class="note rv" style="--d:110">
+        <h3>Where they overlap, we say so</h3>
+        <p>If the site is fine and the real problem is the process behind it, we'll tell you the
+        site isn't the job. If your channels are quiet because there's nothing worth announcing yet,
+        social is premature. Scoping is where we talk you out of the wrong one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ 05 THE WATCHES ══════════════════════ -->
 <section id="watches" class="band-light" aria-labelledby="h-watches">
   <div class="wrap">
     <div class="rule" style="margin-bottom:clamp(56px,8vw,110px)"></div>
     <div class="shead">
       <div class="shead-title">
-        <p class="tag">04 — the watches</p>
+        <p class="tag">05 — the watches</p>
         <h2 id="h-watches" class="rv">Two founders,<br>three <em>watches</em>,<br>one ship.</h2>
       </div>
       <p class="lede rv" style="--d:120">
-        No account managers, no standing calls. Every job runs through the same three watches —
-        <strong>scoped, built, and handed off clean.</strong> There is a defined beginning and a
-        defined end; we are not trying to become a permanent line in your monthly expenses.
+        No account managers, no standing calls. Every build — software or site — runs through the
+        same three watches: <strong>scoped, built, and handed off clean.</strong> There is a defined
+        beginning and a defined end. Social is the one exception, and it runs on the monthly rhythm
+        set out in the fleet above rather than on this one.
       </p>
     </div>
 
@@ -1085,12 +1187,12 @@ html:not(.js) .rail a span{opacity:1;transform:none}
   </div>
 </section>
 
-<!-- ══════════════════════ 05 ARTICLES OF AGREEMENT (dark) ══════════════════════ -->
+<!-- ══════════════════════ 06 ARTICLES OF AGREEMENT (dark) ══════════════════════ -->
 <section id="articles" aria-labelledby="h-articles">
   <div class="wrap">
     <div class="shead">
       <div class="shead-title">
-        <p class="tag">05 — articles of agreement</p>
+        <p class="tag">06 — articles of agreement</p>
         <h2 id="h-articles" class="rv">Terms, set <em>before</em><br>we sail.</h2>
       </div>
       <p class="lede rv" style="--d:120">
@@ -1167,12 +1269,12 @@ html:not(.js) .rail a span{opacity:1;transform:none}
   </div>
 </section>
 
-<!-- ══════════════════════ 06 THE CREW ══════════════════════ -->
+<!-- ══════════════════════ 07 THE CREW ══════════════════════ -->
 <section id="crew" class="band-light" aria-labelledby="h-crew">
   <div class="wrap">
     <div class="shead">
       <div class="shead-title">
-        <p class="tag">06 — the crew</p>
+        <p class="tag">07 — the crew</p>
         <h2 id="h-crew" class="rv">Two people.<br>That's <em>the feature.</em></h2>
       </div>
       <p class="lede rv" style="--d:120">
@@ -1230,13 +1332,13 @@ html:not(.js) .rail a span{opacity:1;transform:none}
   </div>
 </section>
 
-<!-- ══════════════════════ 07 QUESTIONS ══════════════════════ -->
+<!-- ══════════════════════ 08 QUESTIONS ══════════════════════ -->
 <section id="faq" class="band-light" aria-labelledby="h-faq">
   <div class="wrap">
     <div class="rule" style="margin-bottom:clamp(56px,8vw,110px)"></div>
     <div class="shead">
       <div class="shead-title">
-        <p class="tag">07 — questions</p>
+        <p class="tag">08 — questions</p>
         <h2 id="h-faq" class="rv">Asked and<br><em>answered.</em></h2>
       </div>
       <p class="lede rv" style="--d:120">
@@ -1288,7 +1390,22 @@ html:not(.js) .rail a span{opacity:1;transform:none}
 
       <div class="qa" data-open="false">
         <button type="button" aria-expanded="false">
-          <span class="qn">04</span><span class="qt">What happens if something breaks after handover?</span><span class="qi" aria-hidden="true"></span>
+          <span class="qn">04</span><span class="qt">You say no subscriptions — but social media is monthly?</span><span class="qi" aria-hidden="true"></span>
+        </button>
+        <div class="ans"><div>
+          <p>It is, and the two aren't the same thing. What we won't do is charge you rent for
+          software you already paid us to build — that licence never expires and nothing phones home
+          to us. Running your channels is ongoing labour, month after month, so it's billed month to
+          month. Charging a one-time fee for work that never ends would just be a worse deal for you.</p>
+          <p>What we keep from the rest of the model is the exit: accounts stay in your name, content
+          and assets are yours, the playbook is written so someone in-house can pick it up, and it
+          ends on thirty days' notice with no termination fee and nothing to migrate off.</p>
+        </div></div>
+      </div>
+
+      <div class="qa" data-open="false">
+        <button type="button" aria-expanded="false">
+          <span class="qn">05</span><span class="qt">What happens if something breaks after handover?</span><span class="qi" aria-hidden="true"></span>
         </button>
         <div class="ans"><div>
           <p>Every crossing includes a post-launch fix window — two weeks on a single crossing,
@@ -1301,7 +1418,7 @@ html:not(.js) .rail a span{opacity:1;transform:none}
 
       <div class="qa" data-open="false">
         <button type="button" aria-expanded="false">
-          <span class="qn">05</span><span class="qt">What if you disappear? We'd be stranded.</span><span class="qi" aria-hidden="true"></span>
+          <span class="qn">06</span><span class="qt">What if you disappear? We'd be stranded.</span><span class="qi" aria-hidden="true"></span>
         </button>
         <div class="ans"><div>
           <p>That's the right question to ask a two-person crew, and the model is built around it.
@@ -1315,7 +1432,7 @@ html:not(.js) .rail a span{opacity:1;transform:none}
 
       <div class="qa" data-open="false">
         <button type="button" aria-expanded="false">
-          <span class="qn">06</span><span class="qt">Can you replace absolutely everything we use?</span><span class="qi" aria-hidden="true"></span>
+          <span class="qn">07</span><span class="qt">Can you replace absolutely everything we use?</span><span class="qi" aria-hidden="true"></span>
         </button>
         <div class="ans"><div>
           <p>No — and we'll tell you which ones to keep. Payroll, accounting, payment processing
@@ -1328,7 +1445,7 @@ html:not(.js) .rail a span{opacity:1;transform:none}
 
       <div class="qa" data-open="false">
         <button type="button" aria-expanded="false">
-          <span class="qn">07</span><span class="qt">How do you handle our data during the build?</span><span class="qi" aria-hidden="true"></span>
+          <span class="qn">08</span><span class="qt">How do you handle our data during the build?</span><span class="qi" aria-hidden="true"></span>
         </button>
         <div class="ans"><div>
           <p>A mutual confidentiality agreement is signed before scoping starts. During the build we
@@ -1342,12 +1459,12 @@ html:not(.js) .rail a span{opacity:1;transform:none}
   </div>
 </section>
 
-<!-- ══════════════════════ 08 SIGNAL US (dark) ══════════════════════ -->
+<!-- ══════════════════════ 09 SIGNAL US (dark) ══════════════════════ -->
 <section id="signal" aria-labelledby="h-signal">
   <div class="wrap">
     <div class="shead">
       <div class="shead-title">
-        <p class="tag">08 — signal us</p>
+        <p class="tag">09 — signal us</p>
         <h2 id="h-signal" class="rv">No calls. No pitch deck.<br>Just tell us <em>what's broken.</em></h2>
       </div>
       <p class="lede rv" style="--d:120">
@@ -1400,20 +1517,31 @@ html:not(.js) .rail a span{opacity:1;transform:none}
             <input type="text" id="fcompany" name="company" autocomplete="organization" placeholder="Reyes Mechanical">
           </div>
           <div class="f">
-            <label for="fbudget">Which crossing <span class="req">*</span></label>
+            <label for="fbudget">Which ship <span class="req">*</span></label>
             <select id="fbudget" name="budget" required>
               <option value="">Select…</option>
-              <option>Single crossing — $5K–$12K</option>
-              <option>Standing fleet — $12K–$40K</option>
-              <option>Standing fleet — $40K +</option>
-              <option>Letter of marque — ongoing</option>
+              <optgroup label="Custom software">
+                <option>Software — single crossing, $5K–$12K</option>
+                <option>Software — standing fleet, $12K–$40K</option>
+                <option>Software — standing fleet, $40K +</option>
+                <option>Software — letter of marque, ongoing</option>
+              </optgroup>
+              <optgroup label="Website creation">
+                <option>Website — new site, $2.5K–$6K</option>
+                <option>Website — new site, $6K +</option>
+                <option>Website — rebuild of what we have</option>
+              </optgroup>
+              <optgroup label="Social media marketing">
+                <option>Social — channels run monthly, from $1.5K</option>
+                <option>Social — audit and playbook only</option>
+              </optgroup>
               <option>Not sure yet — help me size it</option>
             </select>
             <span class="err">Pick the closest, or the last option.</span>
           </div>
         </div>
         <div class="f">
-          <label id="needLabel">What's held together with tape?</label>
+          <label id="needLabel">Where's the trouble?</label>
           <div class="chips" role="group" aria-labelledby="needLabel">
             <input type="checkbox" id="n1" name="need" value="Spreadsheets"><label for="n1">Spreadsheets</label>
             <input type="checkbox" id="n2" name="need" value="Scheduling"><label for="n2">Scheduling</label>
@@ -1423,12 +1551,15 @@ html:not(.js) .rail a span{opacity:1;transform:none}
             <input type="checkbox" id="n6" name="need" value="Reporting"><label for="n6">Reporting</label>
             <input type="checkbox" id="n7" name="need" value="Client portal"><label for="n7">Client portal</label>
             <input type="checkbox" id="n8" name="need" value="Field / mobile"><label for="n8">Field / mobile</label>
-            <input type="checkbox" id="n9" name="need" value="Not sure yet"><label for="n9">Not sure yet</label>
+            <input type="checkbox" id="n9" name="need" value="Website"><label for="n9">Website</label>
+            <input type="checkbox" id="n10" name="need" value="Being found on search"><label for="n10">Found on search</label>
+            <input type="checkbox" id="n11" name="need" value="Social channels"><label for="n11">Social channels</label>
+            <input type="checkbox" id="n12" name="need" value="Not sure yet"><label for="n12">Not sure yet</label>
           </div>
         </div>
         <div class="f">
           <label for="fbrief">The signal <span class="req">*</span></label>
-          <textarea id="fbrief" name="brief" required placeholder="What does your business do, what's the process that drives you up the wall, and where is it currently held together with tape?"></textarea>
+          <textarea id="fbrief" name="brief" required placeholder="What does your business do, and what's the thing that drives you up the wall — the process held together with tape, the site nobody finds, or the channels nobody's running?"></textarea>
           <span class="err">A couple of sentences is plenty — we just need somewhere to start.</span>
         </div>
         <div class="hp" aria-hidden="true">
@@ -1457,11 +1588,10 @@ html:not(.js) .rail a span{opacity:1;transform:none}
         <p class="motto">&gt;_ built quiet, shipped clean</p>
       </div>
       <div class="foot-col">
-        <h4>Sections</h4>
-        <a href="#wreck">The wreck</a>
-        <a href="#ledger">The ledger</a>
-        <a href="#hold">The hold</a>
-        <a href="#watches">The watches</a>
+        <h4>The fleet</h4>
+        <a href="#svc-software">Custom software</a>
+        <a href="#svc-web">Website creation</a>
+        <a href="#svc-social">Social media marketing</a>
         <a href="#articles">Articles of agreement</a>
       </div>
       <div class="foot-col">
@@ -1497,6 +1627,8 @@ html:not(.js) .rail a span{opacity:1;transform:none}
     },
     {
       "@type":"Service",
+      "@id":"https://archornaut.com/#svc-software",
+      "url":"https://archornaut.com/#svc-software",
       "name":"Custom business software development",
       "provider":{"@id":"https://archornaut.com/#org"},
       "serviceType":"Process automation, custom software design, development and deployment",
@@ -1504,14 +1636,36 @@ html:not(.js) .rail a span{opacity:1;transform:none}
       "offers":{"@type":"Offer","priceCurrency":"USD","priceSpecification":{"@type":"PriceSpecification","minPrice":5000,"priceCurrency":"USD"}}
     },
     {
+      "@type":"Service",
+      "@id":"https://archornaut.com/#svc-web",
+      "url":"https://archornaut.com/#svc-web",
+      "name":"Website design and development",
+      "provider":{"@id":"https://archornaut.com/#org"},
+      "serviceType":"Website design, hand-coded front-end development, technical SEO and deployment",
+      "description":"Hand-built marketing and brochure websites written from scratch rather than assembled in a page builder, deployed on infrastructure the client owns, with the source code handed over and no platform subscription.",
+      "offers":{"@type":"Offer","priceCurrency":"USD","priceSpecification":{"@type":"PriceSpecification","minPrice":2500,"priceCurrency":"USD"}}
+    },
+    {
+      "@type":"Service",
+      "@id":"https://archornaut.com/#svc-social",
+      "url":"https://archornaut.com/#svc-social",
+      "name":"Social media marketing",
+      "provider":{"@id":"https://archornaut.com/#org"},
+      "serviceType":"Social media strategy, content production, scheduling and reporting",
+      "description":"Month-to-month social media management run as a documented operation: one content calendar, a written playbook, and reporting that ties posts to enquiries. Accounts, content and playbook remain owned by the client.",
+      "offers":{"@type":"Offer","priceCurrency":"USD","priceSpecification":{"@type":"PriceSpecification","minPrice":1500,"priceCurrency":"USD","unitText":"MONTH"}}
+    },
+    {
       "@type":"FAQPage",
       "mainEntity":[
         {"@type":"Question","name":"What does a build actually cost?","acceptedAnswer":{"@type":"Answer","text":"A single crossing — one process, one system — starts at $5,000. Several connected systems built as one campaign starts at $12,000. Ongoing capacity is quoted as a retainer. Scope sets the real number, given as a fixed price in writing before anything is built."}},
         {"@type":"Question","name":"Why won't you get on a call?","acceptedAnswer":{"@type":"Answer","text":"Scoping happens over email and shared documents. Writing things down forces precision and leaves a record. An hour on a call is an hour not building. If a conversation is genuinely needed before signing, one can be arranged."}},
         {"@type":"Question","name":"If there's no subscription, what's the catch?","acceptedAnswer":{"@type":"Answer","text":"You pay more up front than a monthly plan, and support is not included forever. You still pay for hosting and any third-party services you keep, directly to those providers with no margin added."}},
+        {"@type":"Question","name":"You say no subscriptions — but social media is monthly?","acceptedAnswer":{"@type":"Answer","text":"They are different things. Archornaut does not charge recurring licence fees for software it builds: that licence never expires and nothing checks in with us. Running social channels is ongoing labour, so it is billed month to month. Accounts, content and the written playbook remain owned by the client, and the arrangement ends on thirty days' notice with no termination fee."}},
         {"@type":"Question","name":"What happens if something breaks after handover?","acceptedAnswer":{"@type":"Answer","text":"Every crossing includes a post-launch fix window — two weeks on a single crossing, thirty days on a standing fleet — covering defects against the agreed specification. Beyond that, changes and maintenance are a separate paid arrangement."}},
-        {"@type":"Question","name":"What if you disappear?","acceptedAnswer":{"@type":"Answer","text":"You receive the complete source code, documentation and credentials, deployed on infrastructure registered to you. Nothing is licensed from us and nothing checks in with us, so the software keeps running regardless."}},
-        {"@type":"Question","name":"Can you replace absolutely everything we use?","acceptedAnswer":{"@type":"Answer","text":"No. Payroll, accounting, payment processing and email are usually better kept as established services. Archornaut consolidates the operational middle — scheduling, job tracking, records, quoting, inventory, reporting and portals — and bridges to what you keep."}}
+        {"@type":"Question","name":"What if you disappear? We'd be stranded.","acceptedAnswer":{"@type":"Answer","text":"You receive the complete source code, documentation and credentials, deployed on infrastructure registered to you. Nothing is licensed from us and nothing checks in with us, so the software keeps running regardless."}},
+        {"@type":"Question","name":"Can you replace absolutely everything we use?","acceptedAnswer":{"@type":"Answer","text":"No. Payroll, accounting, payment processing and email are usually better kept as established services. Archornaut consolidates the operational middle — scheduling, job tracking, records, quoting, inventory, reporting and portals — and bridges to what you keep."}},
+        {"@type":"Question","name":"How do you handle our data during the build?","acceptedAnswer":{"@type":"Answer","text":"A mutual confidentiality agreement is signed before scoping starts. During the build we work from the minimum data needed, using anonymised or sample data wherever workable, and production data moves only at migration, into the client's environment. At handover, access is transferred to the client and working copies are removed on the retention schedule set out in the agreement."}}
       ]
     }
   ]
@@ -1540,7 +1694,50 @@ var CASE_STUDIES = [
   // { client:'Reyes Mechanical', sector:'Field service', problem:'…', approach:'…', result:'…' }
 ];
 
-/* ========================================================================== */
+/* ==========================================================================
+   PAGE — the copy the scripts generate, pulled up here so it can be edited
+   without reading the engine below. SECTIONS drives the rail highlight and the
+   readout; add a key here whenever you add a <section id>.
+   ========================================================================== */
+var PAGE = {
+  /* Rail / readout labels, in scroll order. Keys are section ids. */
+  SECTIONS: {
+    top:'HELM', wreck:'WRECK', ledger:'LEDGER', hold:'HOLD', fleet:'FLEET',
+    watches:'WATCHES', log:'LOG', articles:'ARTICLES', crew:'CREW',
+    faq:'QUESTIONS', signal:'SIGNAL'
+  },
+  /* Boot overlay lines: [command, subject, status] */
+  BOOT: [
+    ['MOUNT', 'archornaut.core', 'OK'],
+    ['SCAN',  'manual_process', '11 SEAMS'],
+    ['READ',  'spreadsheets, email_threads, paper', 'MAPPED'],
+    ['PLAN',  'consolidate → single_system', 'READY'],
+    ['AUTH',  'handover_keys', 'CLIENT']
+  ],
+  /* Hero terminal card: [line class (p|c|v|k), html] */
+  TERM: [
+    ['p','cee@archornaut:~$ scope --crossing "your operation"'],
+    ['c','  reading process…'],
+    ['v','  spreadsheets in the loop ..... <span class="k">6</span>'],
+    ['v','  manual re-entry points ....... <span class="k">9</span>'],
+    ['v','  systems required ............. <span class="k">1</span>'],
+    ['v','  recurring licence fees ....... <span class="k">$0</span>'],
+    ['v','  source code owner ............ <span class="k">you</span>'],
+    ['c',''],
+    ['p','cee@archornaut:~$ deploy --handover'],
+    ['k','  ✓ deployed to your infrastructure'],
+    ['k','  ✓ keys transferred'],
+    ['k','  ✓ crew disengaged']
+  ],
+  /* Marquee under the hero. */
+  TICKER: ['Field service','Trades &amp; contracting','Clinics &amp; practices','Logistics &amp; freight',
+    'Light manufacturing','Property management','Wholesale &amp; distribution','Professional services',
+    'Auto &amp; fleet','Hospitality','Equipment rental','Specialty retail']
+};
+
+/* ==========================================================================
+   ENGINE — below here is behaviour, not copy.
+   ========================================================================== */
 var doc = document, root = doc.documentElement, body = doc.body;
 var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (reduce) root.classList.add('no-motion');
@@ -1575,13 +1772,7 @@ footMail.textContent = CONFIG.CONTACT_EMAIL;
   }
   if (seen || reduce){ el.hidden = true; root.classList.add('ready'); return; }
 
-  var lines = [
-    ['MOUNT', 'archornaut.core', 'OK'],
-    ['SCAN',  'manual_process', '11 SEAMS'],
-    ['READ',  'spreadsheets, email_threads, paper', 'MAPPED'],
-    ['PLAN',  'consolidate → single_system', 'READY'],
-    ['AUTH',  'handover_keys', 'CLIENT']
-  ];
+  var lines = PAGE.BOOT;
   var log = $('#bootLog'), bar = $('#bootBar'), i = 0;
   lines.forEach(function(L){
     var li = doc.createElement('li');
@@ -1637,20 +1828,7 @@ footMail.textContent = CONFIG.CONTACT_EMAIL;
   }
   tick(); setInterval(tick, 30000);
 
-  var script = [
-    ['p','cee@archornaut:~$ scope --crossing "your operation"'],
-    ['c','  reading process…'],
-    ['v','  spreadsheets in the loop ..... <span class="k">6</span>'],
-    ['v','  manual re-entry points ....... <span class="k">9</span>'],
-    ['v','  systems required ............. <span class="k">1</span>'],
-    ['v','  recurring licence fees ....... <span class="k">$0</span>'],
-    ['v','  source code owner ............ <span class="k">you</span>'],
-    ['c',''],
-    ['p','cee@archornaut:~$ deploy --handover'],
-    ['k','  ✓ deployed to your infrastructure'],
-    ['k','  ✓ keys transferred'],
-    ['k','  ✓ crew disengaged']
-  ];
+  var script = PAGE.TERM;
 
   if (reduce){
     out.innerHTML = script.map(function(l){ return '<span class="l ' + l[0] + '">' + l[1] + '</span>'; }).join('');
@@ -1726,10 +1904,7 @@ footMail.textContent = CONFIG.CONTACT_EMAIL;
 /* ---------------------------------------------------------------- ticker */
 (function(){
   var t = $('#ticker'); if (!t) return;
-  var items = ['Field service','Trades &amp; contracting','Clinics &amp; practices','Logistics &amp; freight',
-    'Light manufacturing','Property management','Wholesale &amp; distribution','Professional services',
-    'Auto &amp; fleet','Hospitality','Equipment rental','Specialty retail'];
-  var html = items.map(function(i){ return '<span>' + i + '</span>'; }).join('');
+  var html = PAGE.TICKER.map(function(i){ return '<span>' + i + '</span>'; }).join('');
   t.innerHTML = html + html; // duplicated for a seamless loop
 })();
 
@@ -1863,9 +2038,8 @@ footMail.textContent = CONFIG.CONTACT_EMAIL;
 (function(){
   var bar = $('#prog'), roPct = $('#roPct'), roSec = $('#roSec');
   var links = $$('#rail a').concat($$('.hud nav a'));
-  var ids = ['top','wreck','ledger','hold','watches','log','articles','crew','faq','signal'];
-  var names = {top:'HELM',wreck:'WRECK',ledger:'LEDGER',hold:'HOLD',watches:'WATCHES',
-               log:'LOG',articles:'ARTICLES',crew:'CREW',faq:'QUESTIONS',signal:'SIGNAL'};
+  var names = PAGE.SECTIONS;
+  var ids = Object.keys(names);
   var ticking = false;
 
   function update(){
@@ -2100,8 +2274,8 @@ footMail.textContent = CONFIG.CONTACT_EMAIL;
       'Name: ' + payload.name + '\n' +
       'Company: ' + (payload.company || '—') + '\n' +
       'Email: ' + payload.email + '\n' +
-      'Crossing: ' + payload.budget + '\n' +
-      'Held together with tape: ' + payload.needs + '\n\n' +
+      'Ship: ' + payload.budget + '\n' +
+      'Trouble: ' + payload.needs + '\n\n' +
       'Signal:\n' + payload.brief + '\n';
 
     window.location.href = 'mailto:' + CONFIG.CONTACT_EMAIL +
