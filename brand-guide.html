@@ -51,14 +51,14 @@ img{ display:block; max-width:100% }
   box-shadow:0 10px 40px rgba(0,0,0,.35);
   print-color-adjust:exact; -webkit-print-color-adjust:exact;
 }
-.variant-tag{
+.variant-tag{ display:none;
   width:210mm; margin:0 auto 8px;
   font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.22em;
   text-transform:uppercase; color:#fff; opacity:.85;
 }
 @media print{
   body{ background:none; padding:0 }
-  .variant-tag{ display:none }
+  .variant-tag{ display:none; display:none }
   .sheet{ margin:0; box-shadow:none; page-break-after:always; break-after:page }
   .sheet:last-of-type{ page-break-after:auto; break-after:auto }
 }
@@ -195,6 +195,58 @@ p{ margin:0 }
 }
 .rail-foot{ margin-top:auto; padding-top:2.5mm; border-top:1px solid var(--line) }
 
+
+/* ============================================================ PAGE 2 — SERVICES
+   Deliberately unlike page 1: no left rail, full-bleed horizontal bands,
+   large numerals, larger body type. Bands size to their content — stretching
+   them leaves dead space trapped inside each one. */
+.svc-intro{ display:grid; grid-template-columns:1fr auto; gap:6mm; align-items:end;
+  padding-bottom:4mm; margin-bottom:1mm }
+.svc-intro h2{ font-size:21pt; font-weight:200; letter-spacing:-.02em; line-height:1 }
+.svc-intro h2 em{ font-style:normal; color:var(--accent) }
+.svc-intro p{ font-size:7.4pt; color:var(--mid); max-width:78mm; line-height:1.6 }
+.svc-list{ display:flex; flex-direction:column; flex:1; min-height:0 }
+.svc-band{ display:grid; grid-template-columns:46mm 1fr; gap:6mm;
+  padding:5.5mm 0; border-top:1px solid var(--line2); flex:0 0 auto }
+.svc-id .n{ font-family:"Jost",sans-serif; font-weight:200; font-size:34pt; line-height:.82;
+  color:var(--accent); letter-spacing:-.04em; display:block }
+.svc-id h3{ font-size:13.5pt; font-weight:400; margin-top:2.4mm; letter-spacing:-.015em }
+.svc-id .one{ font-size:7pt; color:var(--mid); line-height:1.55; margin-top:2mm }
+.svc-id .price{ margin-top:3mm; padding-top:2.2mm; border-top:1px solid var(--line);
+  font-family:"JetBrains Mono",monospace; font-size:8.4pt; color:var(--ink); letter-spacing:.03em }
+.svc-id .price small{ display:block; font-size:5pt; color:var(--faint);
+  letter-spacing:.14em; text-transform:uppercase; margin-bottom:1mm }
+.svc-id .tbd{ color:var(--accent) }
+.svc-detail{ display:grid; grid-template-columns:1.22fr 1fr; gap:6mm }
+.svc-detail h4{ font-family:"JetBrains Mono",monospace; font-size:5.1pt; font-weight:400;
+  letter-spacing:.17em; text-transform:uppercase; color:var(--faint); margin-bottom:2.2mm }
+.svc-detail ul{ list-style:none; margin:0; padding:0; display:grid; gap:1.9mm }
+.svc-detail li{ display:flex; gap:2.2mm; font-size:7pt; line-height:1.5; color:var(--mid) }
+.svc-detail li::before{ content:"›"; color:var(--accent); flex:0 0 auto; font-weight:700 }
+.svc-out{ font-size:7pt; line-height:1.55; color:var(--mid) }
+.svc-out strong{ color:var(--ink); font-weight:500 }
+.svc-for{ margin-top:3mm; padding-top:2.2mm; border-top:1px solid var(--line);
+  font-size:6.7pt; color:var(--faint); line-height:1.5 }
+.svc-for b{ font-family:"JetBrains Mono",monospace; font-size:5.1pt; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--faint); display:block; margin-bottom:1.2mm }
+
+/* honest scope boundary — also absorbs the leftover column height */
+.notus{ margin-top:auto; padding-top:4mm; border-top:1px solid var(--line2);
+  display:grid; grid-template-columns:46mm 1fr; gap:6mm }
+.notus h4{ font-family:"Jost",sans-serif; font-weight:400; font-size:10pt; letter-spacing:-.01em }
+.notus h4 span{ display:block; font-family:"JetBrains Mono",monospace; font-size:5.1pt;
+  letter-spacing:.17em; text-transform:uppercase; color:var(--faint); margin-bottom:1.6mm }
+.notus ul{ list-style:none; margin:0; padding:0;
+  display:grid; grid-template-columns:repeat(3,1fr); gap:5mm }
+.notus li{ font-size:6.8pt; line-height:1.5; color:var(--mid) }
+.notus li b{ display:block; color:var(--ink); font-weight:500; margin-bottom:.8mm }
+
+.constants{ display:grid; grid-template-columns:repeat(4,1fr); gap:4mm; margin-top:4.5mm;
+  padding-top:3.5mm; border-top:1.2px solid var(--ink) }
+.constants div .k{ font-family:"JetBrains Mono",monospace; font-size:5.1pt; letter-spacing:.15em;
+  text-transform:uppercase; color:var(--accent); display:block; margin-bottom:1.4mm }
+.constants div p{ font-size:6.6pt; color:var(--mid); line-height:1.5 }
+
 /* ============================================================ FOOTER */
 .sheet-foot{
   display:flex; gap:3mm; align-items:center; padding-top:2.5mm; margin-top:3.5mm;
@@ -206,216 +258,6 @@ p{ margin:0 }
 </style>
 </head>
 <body>
-
-<!-- ═══════════════════════════════════════════════════ VARIANT A — LIGHT -->
-<p class="variant-tag">Variant A — Light / minimal</p>
-<section class="sheet t-light">
-
-  <header class="sheet-head">
-    <span class="wm">Archornaut</span>
-    <span class="ver">v0.1 · draft</span>
-    <span class="mid">Brand Identity Guidelines</span>
-  </header>
-
-  <div class="body-grid">
-    <!-- ================= LEFT RAIL ================= -->
-    <aside class="rail">
-      <div>
-        <p class="eyebrow">Introduction</p>
-        <h3>Who we are</h3>
-        <p>Archornaut is a two-person studio building practical software and web
-        presence for small and mid-sized businesses — so they run on fewer tools,
-        owned outright, without a subscription.</p>
-      </div>
-
-      <div>
-        <p class="eyebrow">What we do</p>
-        <div class="svc">
-          <div><b>01</b><span><strong>Websites.</strong> Built on Wix, WordPress, Squarespace or hand-built and hosted from a repo — whichever fits the client.</span></div>
-          <div><b>02</b><span><strong>Concierge applications.</strong> Custom tools that replace the stack of software a business is renting. Local, owned, no service fee.</span></div>
-          <div><b>03</b><span><strong>Social media.</strong> Account setup, posting and quality control.</span></div>
-        </div>
-      </div>
-
-      <div>
-        <p class="eyebrow">How to use this page</p>
-        <p>This is the compass. Before designing anything — a site, a post, an
-        invoice — check the mark, the palette and the type here. If a choice
-        isn't covered, add it to this page rather than deciding twice.</p>
-      </div>
-
-      <div>
-        <p class="eyebrow">Voice <span class="draft-badge">Draft</span></p>
-        <p>Confident, dry, unpretentious. Short sentences. We explain, we don't
-        oversell. Naming conventions are being reworked for search — treat any
-        specific terminology as provisional.</p>
-      </div>
-
-      <div class="rail-foot">
-        <p class="tiny">
-          Name is spelled <strong>ARCHORNAUT</strong> — with the R.<br>
-          Domains: archornaut.com · archornaut.dev<br>
-          Older files reading "Archonaut" are wrong.
-        </p>
-      </div>
-    </aside>
-
-    <!-- ================= MAIN ================= -->
-    <div class="main">
-
-      <!-- LOGO -->
-      <section class="block">
-        <div class="block-hd"><span class="n">01</span><h2 class="sec-title">Logo &amp; mark</h2></div>
-        <div class="logo-row">
-          <div class="logo-cell">
-            <div class="tile"><div class="art art-lockup" role="img" aria-label="Archornaut primary lockup"></div></div>
-            <span class="cap">Primary lockup</span>
-          </div>
-          <div class="logo-cell">
-            <div class="tile tile--mark"><div class="art art-mark" role="img" aria-label="Archornaut mark"></div></div>
-            <span class="cap">Mark only</span>
-          </div>
-          <div class="logo-cell">
-            <div class="clear-wrap">
-              <div class="clear-inner">
-                <div class="art art-mark art-full" role="img" aria-label="Clear space diagram"></div>
-              </div>
-            </div>
-            <span class="cap">Clear space = hat height</span>
-          </div>
-        </div>
-        <p class="tiny" style="margin-top:1.8mm">
-          The mark is drawn for dark ground. On any light surface it must sit inside a dark tile
-          (radius 2mm, near-black #010203) — never place it directly on white or on a photograph.
-          A simplified single-colour mark is used at favicon and small-UI sizes.
-        </p>
-      </section>
-
-      <!-- COLOUR -->
-      <section class="block">
-        <div class="block-hd"><span class="n">02</span><h2 class="sec-title">Colour</h2></div>
-
-        <p class="pal-label">Core — dark context (primary)</p>
-        <div class="pal-row" style="margin-bottom:2.5mm">
-          <div class="sw"><i style="background:#050506"></i><b>Void</b><span>#050506</span></div>
-          <div class="sw"><i style="background:#0b0b0e"></i><b>Hull</b><span>#0B0B0E</span></div>
-          <div class="sw"><i style="background:#1e1e25"></i><b>Seam</b><span>#1E1E25</span></div>
-          <div class="sw"><i style="background:#f4761b"></i><b>Ember</b><span>#F4761B</span></div>
-          <div class="sw"><i style="background:#6ee787"></i><b>Phosphor</b><span>#6EE787</span></div>
-          <div class="sw"><i style="background:#f2eee8"></i><b>Bone</b><span>#F2EEE8</span></div>
-        </div>
-
-        <p class="pal-label">Core — light context</p>
-        <div class="pal-row">
-          <div class="sw"><i style="background:#f6f3ee"></i><b>Paper</b><span>#F6F3EE</span></div>
-          <div class="sw"><i style="background:#ffffff"></i><b>Card</b><span>#FFFFFF</span></div>
-          <div class="sw"><i style="background:#e2dcd2"></i><b>Rule</b><span>#E2DCD2</span></div>
-          <div class="sw"><i style="background:#b5502f"></i><b>Rust</b><span>#B5502F</span></div>
-          <div class="sw"><i style="background:#2f7d43"></i><b>Moss</b><span>#2F7D43</span></div>
-          <div class="sw"><i style="background:#141410"></i><b>Ink</b><span>#141410</span></div>
-        </div>
-
-        <p class="tiny" style="margin-top:2mm">
-          <strong>Ember #F4761B is the brand orange</strong> for interface, accents and headings on dark.
-          On light ground it is replaced by <strong>Rust #B5502F</strong> — Ember fails legibility contrast
-          on white and must never be used for text there. Phosphor green is a status accent only, never a
-          field or a heading colour. The logo illustration carries warmer gradient highlights
-          (up to #FF7102) and a lighter green (#8DF461) — that is internal to the artwork; do not
-          sample those values for design work.
-        </p>
-      </section>
-
-      <!-- TYPE -->
-      <section class="block">
-        <div class="block-hd"><span class="n">03</span><h2 class="sec-title">Typography</h2></div>
-        <div class="type-row">
-          <div class="spec">
-            <span class="nm s-jost">Jost</span>
-            <span class="use">Headlines · wordmark</span>
-            <span class="glyphs s-jost">ABCDEFGHIJKLM<br>abcdefghijklm 1234567890</span>
-            <span class="wt">200 · 300 · 400 · 500 · 600</span>
-          </div>
-          <div class="spec">
-            <span class="nm s-arch">Archivo</span>
-            <span class="use">Body copy</span>
-            <span class="glyphs s-arch">ABCDEFGHIJKLM<br>abcdefghijklm 1234567890</span>
-            <span class="wt">400 · 500 · 600</span>
-          </div>
-          <div class="spec">
-            <span class="nm s-mono">JetBrains Mono</span>
-            <span class="use">Labels · code · UI</span>
-            <span class="glyphs s-mono">ABCDEFGHIJK<br>abcdefghijk 1234567890</span>
-            <span class="wt">400 · 500 · 700</span>
-          </div>
-        </div>
-        <div class="wordmark-demo">Archornaut</div>
-        <p class="tiny" style="margin-top:1.4mm">
-          Wordmark: Jost Light (300), uppercase, letter-spacing 0.34em. All three families are free on
-          Google Fonts. Never substitute a system font in published work.
-        </p>
-      </section>
-
-      <!-- RULES -->
-      <section class="block">
-        <div class="block-hd"><span class="n">04</span><h2 class="sec-title">Do &amp; don't</h2></div>
-        <div class="rules">
-          <div class="rule">
-            <div class="demo" style="background:#f6f3ee">
-              <span style="background:#010203;border-radius:1.2mm;padding:1.6mm;display:grid;place-items:center">
-                <div class="art demo-mini" role="img" aria-label="Mark in dark tile"></div>
-              </span>
-            </div>
-            <span class="lab do">✓ Do</span>
-            <span class="txt">On light ground, place the mark in a dark tile.</span>
-          </div>
-          <div class="rule">
-            <div class="demo" style="background:#010203">
-              <div class="art-squash" role="img" aria-label="Distorted mark"></div>
-            </div>
-            <span class="lab no">✕ Don't</span>
-            <span class="txt">Never stretch, squash or rotate the mark. Scale it evenly.</span>
-          </div>
-          <div class="rule">
-            <div class="demo" style="background:#ffffff">
-              <span style="font-family:Jost,sans-serif;font-size:9pt;color:#b5502f">Aa Rust</span>
-            </div>
-            <span class="lab do">✓ Do</span>
-            <span class="txt">Use Rust #B5502F for accent text on light ground.</span>
-          </div>
-          <div class="rule">
-            <div class="demo" style="background:#ffffff">
-              <span style="font-family:Jost,sans-serif;font-size:9pt;color:#f4761b">Aa Ember</span>
-            </div>
-            <span class="lab no">✕ Don't</span>
-            <span class="txt">Ember on white fails contrast — hard to read at any size.</span>
-          </div>
-          <div class="rule">
-            <div class="demo" style="background:#050506">
-              <span style="font-family:'JetBrains Mono',monospace;font-size:6pt;color:#f2eee8">status <span style="color:#6ee787">●</span> live</span>
-            </div>
-            <span class="lab do">✓ Do</span>
-            <span class="txt">Green is a small status accent — dots, ticks, prompts.</span>
-          </div>
-          <div class="rule">
-            <div class="demo" style="background:#6ee787">
-              <span style="font-family:Jost,sans-serif;font-size:8pt;color:#04140a">Aa</span>
-            </div>
-            <span class="lab no">✕ Don't</span>
-            <span class="txt">Never use green as a background, panel or lead colour.</span>
-          </div>
-        </div>
-      </section>
-
-    </div>
-  </div>
-
-  <footer class="sheet-foot">
-    <span>Archornaut — a studio of Morris P. &amp; Co.</span>
-    <span class="r">Internal reference · v0.1</span>
-  </footer>
-</section>
-
-
 <!-- ═══════════════════════════════════════════════════ VARIANT B — DARK -->
 <p class="variant-tag">Variant B — Dark / site-matched</p>
 <section class="sheet t-dark">
@@ -610,194 +452,123 @@ p{ margin:0 }
 </section>
 
 
-<!-- ═══════════════════════════════════════════════════ VARIANT C — HYBRID -->
-<p class="variant-tag">Variant C — Hybrid (warm paper, dark plates)</p>
-<section class="sheet t-hybrid">
 
-  <header class="sheet-head" style="border-bottom-color:#16160f">
+
+<!-- ═══════════════════════════════════════════════════ PAGE 2 — SERVICES -->
+<section class="sheet t-dark">
+
+  <header class="sheet-head">
     <span class="wm">Archornaut</span>
     <span class="ver">v0.1 · draft</span>
-    <span class="mid">Brand Identity Guidelines</span>
+    <span class="mid">Services</span>
   </header>
 
-  <div class="body-grid">
-    <aside class="rail">
-      <div>
-        <p class="eyebrow">Introduction</p>
-        <h3>Who we are</h3>
-        <p>Archornaut is a two-person studio building practical software and web
-        presence for small and mid-sized businesses — so they run on fewer tools,
-        owned outright, without a subscription.</p>
-      </div>
-      <div>
-        <p class="eyebrow">What we do</p>
-        <div class="svc">
-          <div><b>01</b><span><strong>Websites.</strong> Built on Wix, WordPress, Squarespace or hand-built and hosted from a repo — whichever fits the client.</span></div>
-          <div><b>02</b><span><strong>Concierge applications.</strong> Custom tools that replace the stack of software a business is renting. Local, owned, no service fee.</span></div>
-          <div><b>03</b><span><strong>Social media.</strong> Account setup, posting and quality control.</span></div>
-        </div>
-      </div>
-      <div>
-        <p class="eyebrow">How to use this page</p>
-        <p>This is the compass. Before designing anything — a site, a post, an
-        invoice — check the mark, the palette and the type here. If a choice
-        isn't covered, add it to this page rather than deciding twice.</p>
-      </div>
-      <div>
-        <p class="eyebrow">Voice <span class="draft-badge">Draft</span></p>
-        <p>Confident, dry, unpretentious. Short sentences. We explain, we don't
-        oversell. Naming conventions are being reworked for search — treat any
-        specific terminology as provisional.</p>
-      </div>
-      <div class="rail-foot">
-        <p class="tiny">
-          Name is spelled <strong>ARCHORNAUT</strong> — with the R.<br>
-          Domains: archornaut.com · archornaut.dev<br>
-          Older files reading "Archonaut" are wrong.
-        </p>
-      </div>
-    </aside>
+  <div class="svc-intro">
+    <h2>Three ways<br>we <em>work.</em></h2>
+    <p>Different problems, one through-line: we build the thing, hand it over, and
+    leave you able to run it without us. Scope and price are agreed in writing
+    before any work starts.</p>
+  </div>
 
-    <div class="main">
-      <!-- dark plate wrapping the logo block -->
-      <section class="block" style="background:#010203;border-radius:2.4mm;padding:3.5mm;color:#f2eee8">
-        <div class="block-hd" style="border-bottom-color:#2a2a32">
-          <span class="n" style="color:#f4761b">01</span>
-          <h2 class="sec-title" style="color:#f2eee8">Logo &amp; mark</h2>
+  <div class="svc-list">
+      <article class="svc-band">
+        <div class="svc-id">
+          <span class="n">01</span>
+          <h3>Websites</h3>
+          <p class="one">A site that loads fast, reads clearly, and that you can update yourself.</p>
+          <p class="price tbd"><small>Starting at</small>[ TBD ]</p>
         </div>
-        <div class="logo-row">
-          <div class="logo-cell">
-            <div class="tile" style="background:#010203"><div class="art art-lockup" role="img" aria-label="Archornaut primary lockup"></div></div>
-            <span class="cap" style="color:#7b7b86">Primary lockup</span>
+        <div class="svc-detail">
+          <div>
+            <h4>What's included</h4>
+            <ul>
+            <li>Platform chosen to fit you — Wix, WordPress, Squarespace, or hand-built and hosted from a repo</li>
+            <li>Structure and copy written for your business, not poured into a template</li>
+            <li>Mobile, speed and accessibility pass before launch</li>
+            <li>Search basics: page titles, descriptions, sitemap, Search Console</li>
+            <li>Contact form that reaches a real inbox, plus analytics</li>
+            <li>A walkthrough so you can make small edits without calling us</li>
+            </ul>
           </div>
-          <div class="logo-cell">
-            <div class="tile tile--mark" style="background:#010203"><div class="art art-mark" role="img" aria-label="Archornaut mark"></div></div>
-            <span class="cap" style="color:#7b7b86">Mark only</span>
-          </div>
-          <div class="logo-cell">
-            <div class="clear-wrap" style="background:#010203">
-              <div class="clear-inner">
-                <div class="art art-mark art-full" role="img" aria-label="Clear space diagram"></div>
-              </div>
-            </div>
-            <span class="cap" style="color:#7b7b86">Clear space = hat height</span>
+          <div>
+            <h4>What you end up with</h4>
+            <p class="svc-out">A live site on your own domain, with a short handover doc — so you are never stuck waiting on us to change a phone number.</p>
+            <p class="svc-for"><b>Best for</b>A business with no site, or one that quietly embarrasses them.</p>
           </div>
         </div>
-        <p class="tiny" style="margin-top:1.8mm;color:#8b8b96">
-          The mark is drawn for dark ground. On any light surface it must sit inside a dark tile
-          (radius 2mm, near-black #010203) — never place it directly on white or on a photograph.
-        </p>
-      </section>
+      </article>
+      <article class="svc-band">
+        <div class="svc-id">
+          <span class="n">02</span>
+          <h3>Concierge applications</h3>
+          <p class="one">Custom software that replaces the stack of tools you are currently renting.</p>
+          <p class="price"><small>Starting at</small>$5,000</p>
+        </div>
+        <div class="svc-detail">
+          <div>
+            <h4>What's included</h4>
+            <ul>
+            <li>Written scope and a fixed price agreed before anything is built</li>
+            <li>One system covering the processes that matter — scheduling, records, quoting, reporting</li>
+            <li>Deployed on your own infrastructure and accounts</li>
+            <li>Your existing data migrated in, not left behind</li>
+            <li>Documentation and full source-code handover</li>
+            <li>A post-launch window for fixes, written into the scope</li>
+            </ul>
+          </div>
+          <div>
+            <h4>What you end up with</h4>
+            <p class="svc-out"><strong>Software you own outright.</strong> No seats, no renewals, no service fee, and nothing that stops working if we do.</p>
+            <p class="svc-for"><b>Best for</b>An operation held together by spreadsheets, email threads and double entry.</p>
+          </div>
+        </div>
+      </article>
+      <article class="svc-band">
+        <div class="svc-id">
+          <span class="n">03</span>
+          <h3>Social media</h3>
+          <p class="one">Accounts set up properly, posted consistently, checked before anything goes out.</p>
+          <p class="price tbd"><small>Monthly, from</small>[ TBD ]</p>
+        </div>
+        <div class="svc-detail">
+          <div>
+            <h4>What's included</h4>
+            <ul>
+            <li>Account setup and profile build on the platforms that actually fit you</li>
+            <li>A posting calendar agreed in advance, then scheduled and published</li>
+            <li>Quality control — nothing publishes unreviewed</li>
+            <li>Templates drawn from the brand guide, so posts look like us</li>
+            <li>A short monthly note on what moved and what did not</li>
+            </ul>
+          </div>
+          <div>
+            <h4>What you end up with</h4>
+            <p class="svc-out">A presence that looks deliberate instead of abandoned — without you writing captions at 11pm.</p>
+            <p class="svc-for"><b>Best for</b>Businesses who know they should be posting, and are not.</p>
+          </div>
+        </div>
+      </article>
 
-      <section class="block">
-        <div class="block-hd"><span class="n">02</span><h2 class="sec-title">Colour</h2></div>
-        <p class="pal-label">Core — dark context (primary)</p>
-        <div class="pal-row" style="margin-bottom:2.5mm">
-          <div class="sw"><i style="background:#050506"></i><b>Void</b><span>#050506</span></div>
-          <div class="sw"><i style="background:#0b0b0e"></i><b>Hull</b><span>#0B0B0E</span></div>
-          <div class="sw"><i style="background:#1e1e25"></i><b>Seam</b><span>#1E1E25</span></div>
-          <div class="sw"><i style="background:#f4761b"></i><b>Ember</b><span>#F4761B</span></div>
-          <div class="sw"><i style="background:#6ee787"></i><b>Phosphor</b><span>#6EE787</span></div>
-          <div class="sw"><i style="background:#f2eee8"></i><b>Bone</b><span>#F2EEE8</span></div>
-        </div>
-        <p class="pal-label">Core — light context</p>
-        <div class="pal-row">
-          <div class="sw"><i style="background:#f6f3ee"></i><b>Paper</b><span>#F6F3EE</span></div>
-          <div class="sw"><i style="background:#ffffff"></i><b>Card</b><span>#FFFFFF</span></div>
-          <div class="sw"><i style="background:#e2dcd2"></i><b>Rule</b><span>#E2DCD2</span></div>
-          <div class="sw"><i style="background:#b5502f"></i><b>Rust</b><span>#B5502F</span></div>
-          <div class="sw"><i style="background:#2f7d43"></i><b>Moss</b><span>#2F7D43</span></div>
-          <div class="sw"><i style="background:#141410"></i><b>Ink</b><span>#141410</span></div>
-        </div>
-        <p class="tiny" style="margin-top:2mm">
-          <strong>Ember #F4761B is the brand orange</strong> for interface, accents and headings on dark.
-          On light ground it is replaced by <strong>Rust #B5502F</strong> — Ember fails legibility contrast
-          on white and must never be used for text there. Phosphor green is a status accent only. The logo
-          illustration carries warmer gradient highlights (up to #FF7102) and a lighter green (#8DF461) —
-          internal to the artwork; do not sample those values for design work.
-        </p>
-      </section>
-
-      <section class="block">
-        <div class="block-hd"><span class="n">03</span><h2 class="sec-title">Typography</h2></div>
-        <div class="type-row">
-          <div class="spec">
-            <span class="nm s-jost">Jost</span>
-            <span class="use">Headlines · wordmark</span>
-            <span class="glyphs s-jost">ABCDEFGHIJKLM<br>abcdefghijklm 1234567890</span>
-            <span class="wt">200 · 300 · 400 · 500 · 600</span>
-          </div>
-          <div class="spec">
-            <span class="nm s-arch">Archivo</span>
-            <span class="use">Body copy</span>
-            <span class="glyphs s-arch">ABCDEFGHIJKLM<br>abcdefghijklm 1234567890</span>
-            <span class="wt">400 · 500 · 600</span>
-          </div>
-          <div class="spec">
-            <span class="nm s-mono">JetBrains Mono</span>
-            <span class="use">Labels · code · UI</span>
-            <span class="glyphs s-mono">ABCDEFGHIJK<br>abcdefghijk 1234567890</span>
-            <span class="wt">400 · 500 · 700</span>
-          </div>
-        </div>
-        <div class="wordmark-demo">Archornaut</div>
-      </section>
-
-      <section class="block">
-        <div class="block-hd"><span class="n">04</span><h2 class="sec-title">Do &amp; don't</h2></div>
-        <div class="rules">
-          <div class="rule">
-            <div class="demo" style="background:#f6f3ee">
-              <span style="background:#010203;border-radius:1.2mm;padding:1.6mm;display:grid;place-items:center">
-                <div class="art demo-mini" role="img" aria-label="Mark in dark tile"></div>
-              </span>
-            </div>
-            <span class="lab do">✓ Do</span>
-            <span class="txt">On light ground, place the mark in a dark tile.</span>
-          </div>
-          <div class="rule">
-            <div class="demo" style="background:#010203">
-              <div class="art-squash" role="img" aria-label="Distorted mark"></div>
-            </div>
-            <span class="lab no">✕ Don't</span>
-            <span class="txt">Never stretch, squash or rotate the mark. Scale it evenly.</span>
-          </div>
-          <div class="rule">
-            <div class="demo" style="background:#ffffff">
-              <span style="font-family:Jost,sans-serif;font-size:9pt;color:#b5502f">Aa Rust</span>
-            </div>
-            <span class="lab do">✓ Do</span>
-            <span class="txt">Rust #B5502F for accent text on light ground.</span>
-          </div>
-          <div class="rule">
-            <div class="demo" style="background:#ffffff">
-              <span style="font-family:Jost,sans-serif;font-size:9pt;color:#f4761b">Aa Ember</span>
-            </div>
-            <span class="lab no">✕ Don't</span>
-            <span class="txt">Ember on white fails contrast.</span>
-          </div>
-          <div class="rule">
-            <div class="demo" style="background:#050506;border-color:#33333e">
-              <span style="font-family:'JetBrains Mono',monospace;font-size:6pt;color:#f2eee8">status <span style="color:#6ee787">●</span> live</span>
-            </div>
-            <span class="lab do">✓ Do</span>
-            <span class="txt">Green as a small status accent only.</span>
-          </div>
-          <div class="rule">
-            <div class="demo" style="background:#6ee787">
-              <span style="font-family:Jost,sans-serif;font-size:8pt;color:#04140a">Aa</span>
-            </div>
-            <span class="lab no">✕ Don't</span>
-            <span class="txt">Never green as a background or lead colour.</span>
-          </div>
-        </div>
-      </section>
+    <div class="notus">
+      <h4><span>Scope</span>When it isn't us</h4>
+      <ul>
+        <li><b>Payroll, accounting, payments</b>Cheaper, safer and better regulated as established services. We bridge to them instead.</li>
+        <li><b>Helpdesk &amp; IT support</b>We build and hand over. We don't staff a support desk or manage your hardware.</li>
+        <li><b>Work we can't finish well</b>If it needs a team of six, we'll say so on day one rather than three weeks in.</li>
+      </ul>
     </div>
+  </div>
+
+  <div class="constants">
+    <div><span class="k">Fixed</span><p>Scope and price agreed up front. No hourly meter, no creeping invoice.</p></div>
+    <div><span class="k">Async</span><p>Scoped over email and shared docs. No standing calls unless you want one.</p></div>
+    <div><span class="k">Yours</span><p>You own what we build — files, accounts, source. Handover is the finish line.</p></div>
+    <div><span class="k">Private</span><p>Mutual NDA available before you send us anything at all.</p></div>
   </div>
 
   <footer class="sheet-foot">
     <span>Archornaut — a studio of Morris P. &amp; Co.</span>
-    <span class="r">Internal reference · v0.1</span>
+    <span class="r">Services · v0.1 draft</span>
   </footer>
 </section>
 
