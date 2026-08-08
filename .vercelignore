@@ -1,9 +1,7 @@
 # Internal working documents — kept in the repo so both founders have them,
 # but never published to the live site.
 
-# Brand guide source + its exports
+# Brand + services guide: the editable source and any exported PDF.
+# The glob covers renames and future exports without another edit here.
 brand-guide.html
-brand-guide.pdf
-
-# Any exported style-guide variant (dark, light, hybrid…)
-*style-guide*.pdf
+*guide*.pdf
